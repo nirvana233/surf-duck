@@ -1,6 +1,6 @@
 # 冲浪鸭 · 水上乐园 2.1
 
-**[开始游戏](https://nirvana233.github.io/surf-duck/)**　·　[24 关挑战地图](https://nirvana233.github.io/surf-duck/guide.html)　·　[第 21 关「流星急弯」](https://nirvana233.github.io/surf-duck/#trial=21)
+**[开始游戏](https://nirvana233.github.io/surf-duck/)**　·　[观看 36 秒游戏实录](https://nirvana233.github.io/surf-duck/videos/SurfDuck-Gameplay.mp4)　·　[24 关挑战地图](https://nirvana233.github.io/surf-duck/guide.html)　·　[第 21 关「流星急弯」](https://nirvana233.github.io/surf-duck/#trial=21)
 
 单指操控的原创水上竞速小游戏。沿着星币变道，松手起跳，借绿色跳台翻转穿环。主线有 4 片海域、24 条手工编排的赛道和 4 位首领。第一关约 24 秒。点一下首页的小鸭还能听它打招呼。
 
@@ -11,8 +11,7 @@
 | `SurfDuck.html` | 个人离线试玩 | 下载到本机，用现代浏览器打开。部分手机文件预览器禁用脚本，手机体验优先用网页链接。 |
 | `SurfDuck-Web.zip` | 网站、CDN 或 App 内嵌的 H5 | 解压后将包含 `index.html` 的全部内容放到同一静态目录，使用 HTTPS 访问。可部署在子目录。 |
 | `SurfDuck-Source.zip` | 二次开发 | 解压后进入 `surf-duck`，执行下方开发命令。 |
-| `SurfDuck-Gameplay.mp4` | 观看玩法 | 36 秒竖屏剪辑，依次取自第 8、14、5、15、21 和 24 关。脚本发送按键，浏览器逐帧录制，音轨由游戏合成器按对应对局事件生成。 |
-| `SurfDuck-Jump.mp4` | 对比越障效果 | 6 秒无声慢放。同步对比第 8 关第一根旋杆在 2.0 和 2.1 的表现。 |
+| [SurfDuck-Gameplay.mp4](videos/SurfDuck-Gameplay.mp4) | 观看玩法 | 36 秒竖屏剪辑，依次取自第 8、14、5、15、21 和 24 关。脚本发送按键，浏览器逐帧录制，音轨由游戏合成器按对应对局事件生成。 |
 
 正式部署建议使用分包网页。它会按需取用渲染器、装扮和海报组件。离线 HTML 内置所有素材，打开后无需联网。两个版本的本地存档按浏览器和来源隔离。
 
@@ -49,7 +48,7 @@
 
 ## 开发
 
-源码在 `main` 分支，GitHub Pages 从 `gh-pages` 分支的根目录发布。修改源码后，运行 `npm run build` 并将 `dist/` 内的文件同步到 `gh-pages`，保留根目录的 `.nojekyll`。只推送 `main` 不会更新线上游戏。
+源码在 `main` 分支，GitHub Pages 从 `gh-pages` 分支的根目录发布。修改源码后，运行 `npm run build` 并将 `dist/` 内的文件同步到 `gh-pages`，保留根目录的 `.nojekyll` 和 `videos/`。只推送 `main` 不会更新线上游戏。
 
 使用 Node.js 22.12 以上版本，建议使用 Node.js 24。日常启动和构建只需 npm，无需数据库、API 密钥或素材服务器。
 
@@ -68,7 +67,7 @@ npm run preview
 - `npm run build` 会检查 TypeScript 类型并输出 `dist/`。
 - `npm run guide:data` 在关卡、碰撞、得分或难度脚本调整后刷新 `public/stage-samples.js`。重新构建后，`npm run test:guide` 验证挑战地图。
 - `npm run standalone` 会额外生成 `release/SurfDuck.html`。
-- `npm run release` 会生成单文件版本、网页包、源码包及 SHA-256 校验文件，并解压校验两个 ZIP。运行前应保存源码修改。两段视频单独交付。
+- `npm run release` 会生成单文件版本、网页包、源码包及 SHA-256 校验文件，并解压校验两个 ZIP。运行前应保存源码修改。游戏实录放在仓库的 `videos/` 目录，单独提供。
 - 使用完整的网页目录。单独双击 `dist/index.html` 时，浏览器可能限制 ES 模块加载。
 
 ## 项目结构
