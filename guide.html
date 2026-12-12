@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#effaff" />
+    <title>冲浪鸭 · 24 关挑战地图</title>
+    <link rel="icon" href="./art/icon.png" />
+    <link rel="stylesheet" href="./guide.css" />
+    <script type="module" src="./guide.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="./"><img src="./art/title.webp" alt="冲浪鸭" /></a>
+        <h1>24 关挑战地图</h1>
+        <a class="home" href="./">回游戏首页 <span aria-hidden="true">↗</span></a>
+      </header>
+      <section id="featured" aria-live="polite" aria-label="当前关卡">
+        <div class="hero">
+          <div id="location"></div>
+          <h2 id="name"></h2>
+          <p id="tip"></p>
+          <div class="star"><span>★</span> <b id="task"></b></div>
+          <a id="play" href="./"><span class="triangle"></span><strong></strong></a>
+        </div>
+        <div class="decor" aria-hidden="true"><i id="toy"></i></div>
+        <span id="facts"></span>
+      </section>
+      <section class="card">
+        <div class="top">
+          <h2>难度起伏</h2>
+          <div class="switch" role="group" aria-label="切换难度指标">
+            <button id="normal" aria-pressed="true">通关</button>
+            <button id="perfect" aria-pressed="false">拿三星</button>
+          </div>
+        </div>
+        <div class="hint">
+          <span id="meaning"></span
+          ><span class="legend"><i></i>常规关<i></i>奖励关<i></i>首领战<i></i>一命</span>
+        </div>
+        <div id="chart" aria-label="点选关卡" role="group"></div>
+        <p id="summary" aria-live="polite"></p>
+      </section>
+      <footer>
+        <p>每关用 300 组带偏差的模拟操作测试，柱高按比例绘制。数据仅供比较关卡，未采集真人成绩。</p>
+        <p>未解锁的关卡可提前试玩，保留星币，不改变主线进度。</p>
+      </footer>
+    </main>
+  </body>
+</html>
