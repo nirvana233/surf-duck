@@ -1,0 +1,61 @@
+{
+  "name": "surf-duck",
+  "version": "2.1.0",
+  "description": "冲浪鸭 · 单指水上竞速 H5 小游戏",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "check": "tsc --project tsconfig.tools.json --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "tsx tests/browser.ts",
+    "test:audio": "node tests/audio-smoke.mjs",
+    "bake": "node tools/bake.mjs",
+    "benchmark": "node tests/performance.mjs",
+    "standalone": "npm run build && node tools/standalone.mjs",
+    "test:layout": "node tests/layout.mjs",
+    "test:offline": "OFFLINE=release/SurfDuck.html REPORTS=reports/offline tsx tests/browser.ts",
+    "test:soak": "ONLY=soak tsx tests/browser.ts",
+    "test:journey": "ONLY=journey tsx tests/browser.ts",
+    "release": "npm run standalone && node tools/archive.mjs",
+    "test:delivery": "node tests/delivery.mjs",
+    "metrics": "node --experimental-sqlite tools/metrics.mjs",
+    "test:metrics": "node --experimental-sqlite --test tests/metrics.test.mjs",
+    "format": "prettier --write \"src/**/*.{ts,css}\" \"tools/*.{mjs,ts}\" \"tests/*.{mjs,ts}\" vite.config.ts public/guide.html public/guide.js public/guide.css",
+    "format:check": "prettier --check \"src/**/*.{ts,css}\" \"tools/*.{mjs,ts}\" \"tests/*.{mjs,ts}\" vite.config.ts public/guide.html public/guide.js public/guide.css",
+    "test:balance": "tsx tests/balance.ts",
+    "guide:data": "SAVE_GUIDE=1 tsx tests/balance.ts",
+    "bake:boss": "node tools/bake-kraken.mjs",
+    "bake:toys": "node tools/bake-toys.mjs",
+    "test:jump": "ONLY=jump tsx tests/browser.ts",
+    "test:touch": "ONLY=precision tsx tests/browser.ts",
+    "test:trials": "ONLY=trials tsx tests/browser.ts",
+    "metrics:levels": "node --experimental-sqlite tools/stage-metrics.mjs",
+    "test:guide": "node tests/guide.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.180.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.56.1",
+    "prettier": "^3.10.2",
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6",
+    "three": "0.180.0",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.5"
+  },
+  "prettier": {
+    "printWidth": 106,
+    "semi": false,
+    "singleQuote": true
+  }
+}

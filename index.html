@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+    <meta name="theme-color" content="#1198fd">
+    <meta name="description" content="和小鸭一起冲浪！左右滑动，松手跳跃，收集星币冲过 24 道海浪，挑战每天的新赛道。">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="冲浪鸭">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" href="./art/icon.png">
+    <link rel="apple-touch-icon" href="./art/icon.png">
+    <link rel="preload" href="./art/surfer.webp" as="image">
+    <link rel="preload" href="./art/title.webp" as="image">
+    <link rel="preload" href="./fonts/wave.woff2" as="font" type="font/woff2" crossorigin>
+    <title>冲浪鸭 · 水上乐园</title>
+  </head>
+  <body>
+    <main id="app">
+      <section id="home" aria-label="冲浪鸭首页">
+        <picture id="bay">
+          <source media="(max-aspect-ratio: 4/5)" srcset="./art/bay-tall.webp">
+          <img src="./art/bay.webp" alt="" draggable="false">
+        </picture>
+        <div id="sparkles" aria-hidden="true"></div>
+        <div class="safe">
+          <div class="menu-head">
+            <button class="wallet" data-action="closet" aria-label="我的星币，打开装扮">
+              <img src="./art/coin.webp" alt=""><b id="balance">0</b>
+            </button>
+            <div class="head-tools">
+              <button class="bubble" id="mute" data-action="mute" aria-label="静音"><i data-icon="sound"></i></button>
+              <button class="bubble" data-action="settings" aria-label="设置"><i data-icon="settings"></i></button>
+            </div>
+          </div>
+          <h1><img id="wordmark" src="./art/title.webp" alt="冲浪鸭"></h1>
+          <button id="mascot" data-action="quack" aria-label="和小鸭打招呼">
+            <img src="./art/surfer.webp" alt="" draggable="false">
+          </button>
+          <div class="play-stack">
+            <button class="gold primary" id="play" data-action="start">
+              <i data-icon="play"></i><span>开始游戏</span>
+            </button>
+            <button class="course-link" data-action="levels" aria-label="选择关卡">
+              <img src="./art/map.webp" alt=""><span id="current-level">第 1 关</span><i data-icon="right"></i>
+            </button>
+          </div>
+          <button class="medallion wardrobe" data-action="closet">
+            <span><img src="./art/closet.webp" alt=""></span>
+            <strong>装扮</strong>
+          </button>
+          <button class="medallion daily" data-action="daily">
+            <span><img src="./art/cup.webp" alt=""></span>
+            <strong>每日挑战</strong>
+          </button>
+        </div>
+      </section>
+      <div id="track" hidden></div>
+      <div id="hud" hidden></div>
+      <div id="overlay" hidden></div>
+      <div id="toast" role="status" hidden></div>
+      <noscript>请在浏览器里启用 JavaScript，和冲浪鸭一起出发。</noscript>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "冲浪鸭 · 水上乐园",
+  "short_name": "冲浪鸭",
+  "description": "左右滑动，松手跳跃，和小鸭一起冲过 24 条水上赛道。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#139ce9",
+  "theme_color": "#1198fd",
+  "categories": ["games", "sports"],
+  "icons": [
+    {"src":"./art/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./art/icon.png","sizes":"512x512","type":"image/png"}
+  ]
+}
